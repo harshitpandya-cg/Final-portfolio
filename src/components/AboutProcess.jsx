@@ -151,6 +151,7 @@ const AboutProcess = () => {
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
+      if (window.innerWidth < 768) return;
       if (!ticking) {
         window.requestAnimationFrame(() => {
           if (!containerRef.current) {
@@ -208,10 +209,10 @@ const AboutProcess = () => {
       id="about"
       ref={containerRef}
       data-theme="paper"
-      className="relative h-[200svh] w-full bg-[#E6E4DE] select-none scroll-mt-24"
+      className="relative h-auto md:h-[200svh] w-full bg-[#E6E4DE] select-none scroll-mt-24"
     >
       {/* Sticky Viewport Container (100svh) holding stacked CSS grid cells */}
-      <div className="sticky top-0 h-[100svh] w-full grid grid-cols-1 grid-rows-1 overflow-hidden">
+      <div className="relative md:sticky md:top-0 h-auto md:h-[100svh] w-full grid grid-cols-1 grid-rows-1 md:overflow-hidden">
         
         {/* ── LAYER 1: PAPER BASE LAYER ── */}
         <div
@@ -225,7 +226,7 @@ const AboutProcess = () => {
         <div
           ref={blueprintLayerRef}
           aria-hidden="true"
-          className="w-full h-full bg-[#0B0B08] pointer-events-none select-none overflow-hidden transition-opacity duration-150"
+          className="hidden md:block w-full h-full bg-[#0B0B08] pointer-events-none select-none overflow-hidden transition-opacity duration-150"
           style={{
             gridArea: '1 / 1',
             opacity: 0,

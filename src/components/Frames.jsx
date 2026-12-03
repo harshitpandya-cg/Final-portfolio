@@ -139,10 +139,10 @@ export const PhotoFrame = ({
         <SafeImage
           src={src}
           alt={alt}
-          aspectRatio="4/5"
-          objectFit="cover"
-          objectPosition="center top"
-          className="w-full h-auto block transition-transform duration-500"
+          aspectRatio="auto"
+          objectFit="contain"
+          objectPosition="center"
+          className="w-full h-auto md:aspect-[4/5] md:object-cover md:object-top block transition-transform duration-500"
           fallbackText="HP"
         />
       </div>
