@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #E6E4DE;
+  --color-ink: #0B0B08;
+  --color-muted: #8A8880;
+  --color-coral: #F0552D;
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root,
+html[data-mode="dark"] {
+  --mode: dark;
+  --bg-primary: #0B0B08;
+  --text-primary: #E6E4DE;
+  --text-muted: #8A8880;
+
+  /* Ink Sections (Hero, Skills, Services, Footer) */
+  --ink-bg: #0B0B08;
+  --ink-text: #E6E4DE;
+  --ink-muted: #8A8880;
+  --ink-border: rgba(138, 136, 128, 0.2);
+  --ink-border-subtle: rgba(138, 136, 128, 0.12);
+  --ink-card: rgba(230, 228, 222, 0.04);
+  --ink-card-border: rgba(138, 136, 128, 0.2);
+  --ink-badge-bg: rgba(230, 228, 222, 0.08);
+
+  /* Paper Sections (About, Work, Highlights, Honors, Stats) */
+  --paper-bg: #E6E4DE;
+  --paper-text: #0B0B08;
+  --paper-muted: #6B6963;
+  --paper-border: rgba(11, 11, 8, 0.15);
+  --paper-border-subtle: rgba(11, 11, 8, 0.08);
+  --paper-card: rgba(11, 11, 8, 0.04);
+  --paper-card-border: rgba(11, 11, 8, 0.15);
+  --paper-badge-bg: rgba(11, 11, 8, 0.06);
+
+  /* Accents */
+  --coral: #F0552D;
+  --coral-text: #D63B13;
+
+  /* Overlay & Noise */
+  --noise-opacity: 0.035;
+  --frame-shadow: 0 0 0 1px rgba(138, 136, 128, 0.2), 0 30px 80px rgba(0, 0, 0, 0.6);
+  --scrollbar-track: #0B0B08;
+  --scrollbar-thumb: rgba(138, 136, 128, 0.3);
+
+  --paper: #E6E4DE;
+  --ink: #0B0B08;
+  --muted: #8A8880;
+  --font-neo: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+}
+
+html[data-mode="light"] {
+  --mode: light;
+  --bg-primary: #F3F1EC;
+  --text-primary: #0B0B08;
+  --text-muted: #6B6963;
+
+  /* Former Ink Sections turn into lighter warm tone #F3F1EC with dark text */
+  --ink-bg: #F3F1EC;
+  --ink-surface: #FAF9F5;
+  --ink-text: #0B0B08;
+  --ink-muted: #6B6963;
+  --ink-border: rgba(11, 11, 8, 0.12);
+  --ink-border-subtle: rgba(11, 11, 8, 0.06);
+  --ink-card: rgba(255, 255, 255, 0.7);
+  --ink-card-border: rgba(11, 11, 8, 0.12);
+  --ink-badge-bg: rgba(11, 11, 8, 0.06);
+
+  /* Former Paper Sections use #E6E4DE to preserve alternating rhythm */
+  --paper-bg: #E6E4DE;
+  --paper-text: #0B0B08;
+  --paper-muted: #6B6963;
+  --paper-border: rgba(11, 11, 8, 0.12);
+  --paper-border-subtle: rgba(11, 11, 8, 0.06);
+  --paper-card: rgba(255, 255, 255, 0.5);
+  --paper-card-border: rgba(11, 11, 8, 0.12);
+  --paper-badge-bg: rgba(11, 11, 8, 0.06);
+
+  /* Accents */
+  --coral: #F0552D;
+  --coral-text: #D63B13;
+
+  /* Overlay & Noise */
+  --noise-opacity: 0.015;
+  --frame-shadow: 0 0 0 1px rgba(11, 11, 8, 0.12), 0 20px 60px rgba(0, 0, 0, 0.08);
+  --scrollbar-track: #F3F1EC;
+  --scrollbar-thumb: rgba(11, 11, 8, 0.25);
+}
+
+/* Connect section data-theme to CSS variables */
+section[data-theme="ink"] {
+  background-color: var(--ink-bg) !important;
+  color: var(--ink-text) !important;
+}
+
+section[data-theme="paper"] {
+  background-color: var(--paper-bg) !important;
+  color: var(--paper-text) !important;
+}
+
+/* Light mode overrides */
+html[data-mode="light"] body {
+  background-color: #F3F1EC !important;
+  color: #0B0B08 !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] h1,
+html[data-mode="light"] section[data-theme="ink"] h2,
+html[data-mode="light"] section[data-theme="ink"] h3,
+html[data-mode="light"] section[data-theme="ink"] h4 {
+  color: #0B0B08 !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .text-\[\#E6E4DE\] {
+  color: #0B0B08 !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .text-\[\#8A8880\] {
+  color: #6B6963 !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .bg-\[\#0B0B08\] {
+  background-color: #F3F1EC !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .bg-\[\#0B0B08\]\/90 {
+  background-color: #ECE9E2 !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .bg-\[\#8A8880\]\/20 {
+  background-color: rgba(11, 11, 8, 0.12) !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .border-\[\#8A8880\]\/30,
+html[data-mode="light"] section[data-theme="ink"] .border-\[\#8A8880\]\/25,
+html[data-mode="light"] section[data-theme="ink"] .border-\[\#8A8880\]\/20,
+html[data-mode="light"] section[data-theme="ink"] .border-\[\#8A8880\]\/15 {
+  border-color: rgba(11, 11, 8, 0.12) !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] .bg-\[\#E6E4DE\]\/5,
+html[data-mode="light"] section[data-theme="ink"] .bg-\[\#E6E4DE\]\/\[0\.02\] {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+html[data-mode="light"] section[data-theme="ink"] input,
+html[data-mode="light"] section[data-theme="ink"] textarea {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  color: #0B0B08 !important;
+  border-color: rgba(11, 11, 8, 0.18) !important;
+}
+
+html[data-mode="light"] .cursor-shard:not(.bg-\[\#F0552D\]) {
+  background-color: #0B0B08 !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* View Transitions circular clip-path */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-neo);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 96px;
+}
+
+/* Lenis smooth scrolling rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0B0B08;
+  color: #E6E4DE;
+  overflow-x: clip;
+}
+
+/* Outer frame wrapper - use overflow: clip so position: sticky is NEVER broken */
+.site-frame {
+  border-radius: 24px;
+  overflow: clip;
+  overflow-clip-margin: content-box;
+  box-shadow: 0 0 0 1px rgba(138, 136, 128, 0.2), 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Disable hover effects and hit testing during programmatic nav scrolling to preserve 60fps */
+body.nav-scrolling-active main section {
+  pointer-events: none !important;
+}
+
+/* 11px uppercase mono labels */
+.mono-label {
+  font-family: var(--font-code);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+/* Ruled dividers */
+.ruled-divider-dark {
+  border-bottom: 1px solid rgba(138, 136, 128, 0.18);
+}
+
+.ruled-divider-light {
+  border-bottom: 1px solid rgba(11, 11, 8, 0.12);
+}
+
+/* Noise overlay - static pre-rendered SVG tile with ZERO live filters */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: var(--noise-opacity, 0.035);
+  background-image: url("./assets/static-noise.svg");
+  background-repeat: repeat;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, #0B0B08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, rgba(138, 136, 128, 0.3));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F0552D;
+}
+
+::selection {
+  background: #F0552D;
+  color: #0B0B08;
+}
+
+/* ── View Transitions circular wipe styling ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Disable competing CSS transitions during active view transitions to prevent double animation */
+html[data-vt="true"] *,
+html[data-vt="true"] *::before,
+html[data-vt="true"] *::after {
+  transition: none !important;
+}
+
+/* Fallback theme crossfade when View Transitions API is unsupported */
+html:not([data-vt="true"]) body,
+html:not([data-vt="true"]) section,
+html:not([data-vt="true"]) .site-frame {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+/* ── Performance optimizations: below-the-fold content visibility ── */
+#about,
+#skills,
+#honors,
+#services,
+#stats {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+
+/* ── Skill Planet 3D Saturn Rings Keyframes ── */
+@keyframes orbit-cw {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotateZ(360deg);
+  }
+  to {
+    transform: rotateZ(0deg);
+  }
+}
+
+@keyframes planet-bands {
+  0% {
+    transform: translateX(-35%);
+  }
+  100% {
+    transform: translateX(35%);
+  }
+}
+
+.skills-section[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-ring-anim,
+  .planet-bands-anim,
+  .logo-idle-pulse {
+    animation: none !important;
+    opacity: 0.7 !important;
+  }
+}
+
+@keyframes logo-idle-pulse {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.logo-idle-pulse {
+  animation: logo-idle-pulse 4s ease-in-out infinite alternate;
+}
+
+
+

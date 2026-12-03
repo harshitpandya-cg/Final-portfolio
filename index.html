@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Basic -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B08" />
+
+  <!-- Synchronous theme mode & intro skip check before first paint -->
+  <script>
+    (function() {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        var saved = localStorage.getItem('theme-mode');
+        var mode = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-mode', mode);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#F3F1EC' : '#0B0B08');
+
+        // Clear any old session storage flag so intro plays on reload as requested
+        try { sessionStorage.removeItem('hp_intro_seen'); } catch (e) {}
+
+        // Immediate intro skip check before first paint (only for prefers-reduced-motion)
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          document.documentElement.classList.add('hp-intro-skip');
+          window.__introDone = true;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Title -->
+  <title>Harshit Pandya | Full-Stack Developer & UI/UX Designer</title>
+  <!-- SEO Meta -->
+  <meta name="description"
+    content="Full-stack developer and UI/UX designer from Gandhinagar, crafting fast, polished web apps from first wireframe to live deploy.">
+  <meta name="keywords"
+    content="Harshit Pandya, Full-Stack Developer Gandhinagar, UI/UX Designer India, React Developer, Web Developer Portfolio Gandhinagar">
+  <meta name="author" content="Harshit Pandya">
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://harshit-pandya-portfolio.vercel.app/" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Harshit Pandya | Full-Stack Developer & UI/UX Designer">
+  <meta property="og:description" content="Full-stack developer and UI/UX designer from Gandhinagar, crafting fast, polished web apps from first wireframe to live deploy.">
+  <meta property="og:image" content="https://harshit-pandya-portfolio.vercel.app/preview.png">
+  <meta property="og:url" content="https://harshit-pandya-portfolio.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harshit Pandya Portfolio">
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Harshit Pandya | Full-Stack Developer & UI/UX Designer">
+  <meta name="twitter:description" content="Full-stack developer and UI/UX designer from Gandhinagar, crafting fast, polished web apps from first wireframe to live deploy.">
+  <meta name="twitter:image" content="https://harshit-pandya-portfolio.vercel.app/preview.png">
+  <!-- Robots -->
+  <meta name="robots" content="index, follow">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Harshit Pandya",
+  "url": "https://harshit-pandya-portfolio.vercel.app/",
+  "image": "https://harshit-pandya-portfolio.vercel.app/profile.jpeg",
+  "email": "harshitpandya073@gmail.com",
+  "telephone": "+919428938303",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gandhinagar",
+    "addressRegion": "Gujarat",
+    "addressCountry": "India"
+  },
+  "sameAs": [
+    "https://www.youtube.com/@harshitpandya2911",
+    "https://github.com/harshitpandya-cg",
+    "https://www.linkedin.com/in/harshitpandya2911/",
+    "https://leetcode.com/u/harshit_pandya01/",
+    "https://x.com/HarshitP68223"
+  ],
+  "jobTitle": "Full-Stack Developer & UI/UX Designer",
+  "alumniOf": "CodingGita",
+  "knowsAbout": [
+    "React",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "C++",
+    "Three.js",
+    "Web Development",
+    "UI/UX Design"
+  ]
+}
+</script>
+
+  <!-- Performance & Fonts -->
+  <link rel="preload" as="image" href="/brand/logo-mark-256.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Synchronous skip for already seen sessions or prefers-reduced-motion */
+    html.hp-intro-skip #hp-intro-overlay {
+      display: none !important;
+    }
+
+    #hp-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #0B0B08;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      clip-path: circle(150% at 50% 50%);
+      will-change: clip-path;
+    }
+
+    #hp-intro-overlay.hp-intro-revealing {
+      clip-path: circle(0% at var(--target-x, 50%) var(--target-y, 48%)) !important;
+      transition: clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      pointer-events: none !important;
+    }
+
+    .hp-intro-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: linear-gradient(to right, #8A8880 1px, transparent 1px),
+                        linear-gradient(to bottom, #8A8880 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .hp-intro-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+      background: radial-gradient(circle at 50% 50%, rgba(240, 85, 45, 0.12) 0%, transparent 65%);
+    }
+
+    .hp-intro-header {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(138, 136, 128, 0.7);
+      transition: opacity 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .hp-intro-header {
+        top: 2rem;
+        left: 2.5rem;
+        right: 2.5rem;
+      }
+    }
+
+    #hp-intro-overlay.hp-intro-revealing .hp-intro-header,
+    #hp-intro-overlay.hp-intro-revealing .hp-intro-footer {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    #hp-intro-arena {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform 0.12s ease-out;
+    }
+
+    #hp-intro-overlay.hp-intro-revealing #hp-intro-arena {
+      transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(var(--target-scale, 0.45)) !important;
+      opacity: 0 !important;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s !important;
+    }
+
+    @keyframes hpLogoZoomIn {
+      0% {
+        transform: scale(0.72);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    .hp-intro-monogram {
+      position: relative;
+      width: 8rem;
+      height: 8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: hpLogoZoomIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      .hp-intro-monogram {
+        width: 9rem;
+        height: 9rem;
+      }
+    }
+
+    .hp-wire-path {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .hp-intro-footer {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      transition: opacity 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .hp-intro-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        bottom: 2rem;
+        left: 2.5rem;
+        right: 2.5rem;
+      }
+    }
+
+    .hp-hold-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(138, 136, 128, 0.3);
+      background: transparent;
+      color: #8A8880;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .hp-hold-btn:hover {
+      border-color: rgba(138, 136, 128, 0.6);
+      color: #E6E4DE;
+    }
+
+    .hp-hold-btn.hp-holding {
+      border-color: #F0552D;
+      color: #F0552D;
+      background: rgba(240, 85, 45, 0.1);
+      box-shadow: 0 0 16px rgba(240, 85, 45, 0.25);
+    }
+
+    .hp-skip-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #8A8880;
+      padding: 0.375rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid rgba(138, 136, 128, 0.2);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hp-skip-btn:hover {
+      color: #E6E4DE;
+      border-color: rgba(138, 136, 128, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-[#0B0B08] text-[#E6E4DE] antialiased selection:bg-[#F0552D] selection:text-[#0B0B08] overflow-x-clip">
+  <!-- Instant Synchronous HTML/CSS Intro Overlay -->
+  <div id="hp-intro-overlay" role="dialog" aria-modal="true" aria-label="Portfolio initialization loader">
+    <!-- Blueprint Grid -->
+    <div class="hp-intro-grid" aria-hidden="true"></div>
+    <!-- Radial Vignette -->
+    <div class="hp-intro-vignette" aria-hidden="true"></div>
+
+    <!-- Header Information Strip -->
+    <div class="hp-intro-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="width: 6px; height: 6px; border-radius: 9999px; background-color: #F0552D; animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
+        <span>INITIALIZING SYSTEM</span>
+      </div>
+      <span style="color: rgba(138, 136, 128, 0.4);" class="hidden sm:inline">HP // ARCHITECTURAL SPEC 2026</span>
+      <span>GANDHINAGAR, IN</span>
+    </div>
+
+    <!-- Interactive Centered Arena -->
+    <div id="hp-intro-arena">
+      <div class="hp-intro-monogram">
+        <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; overflow: visible;" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Calibration Ring -->
+          <circle cx="50" cy="50" r="47" stroke="#8A8880" stroke-width="0.8" stroke-dasharray="3 5" style="opacity: 0.35;"></circle>
+          <!-- Corner Crosshairs -->
+          <line x1="50" y1="0" x2="50" y2="6" stroke="#8A8880" stroke-width="1" opacity="0.5"></line>
+          <line x1="50" y1="94" x2="50" y2="100" stroke="#8A8880" stroke-width="1" opacity="0.5"></line>
+          <line x1="0" y1="50" x2="6" y2="50" stroke="#8A8880" stroke-width="1" opacity="0.5"></line>
+          <line x1="94" y1="50" x2="100" y2="50" stroke="#8A8880" stroke-width="1" opacity="0.5"></line>
+
+          <!-- H Left Stem -->
+          <path class="hp-wire-path" d="M 18 18 L 30 18 L 30 82 L 18 82 Z" stroke="#E6E4DE"></path>
+          <!-- H-P Bridge Bar -->
+          <path class="hp-wire-path" d="M 30 44 L 46 44 L 46 56 L 30 56 Z" stroke="#F0552D"></path>
+          <!-- H Right Stem -->
+          <path class="hp-wire-path" d="M 46 18 L 58 18 L 58 82 L 46 82 Z" stroke="#E6E4DE"></path>
+          <!-- P Head Loop -->
+          <path class="hp-wire-path" d="M 58 18 L 82 18 L 82 52 L 58 52 Z M 58 30 L 70 30 L 70 40 L 58 40 Z" stroke="#E6E4DE"></path>
+
+          <!-- Center Reference Dot -->
+          <circle id="hp-center-dot" cx="50" cy="50" r="1.5" fill="#F0552D" style="opacity: 0; transition: opacity 0.2s;"></circle>
+        </svg>
+      </div>
+
+      <!-- Degree Counter & Tagline -->
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+          <span id="hp-intro-counter" style="font-family: 'JetBrains Mono', monospace; font-size: 2.5rem; font-weight: 300; color: #F0552D; letter-spacing: -0.05em;">000°</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: #8A8880;">ROT / CALIB</span>
+        </div>
+        <div style="height: 1.25rem; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center;">
+          <span id="hp-intro-tagline" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.28em; color: rgba(230, 228, 222, 0.9);">FULL-STACK ARCHITECT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Footer Controls -->
+    <div class="hp-intro-footer">
+      <div style="display: flex; align-items: center; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(138, 136, 128, 0.5); text-transform: uppercase; letter-spacing: 0.2em;" class="hidden sm:flex">
+        <span>HARSHIT PANDYA</span>
+        <span style="color: rgba(138, 136, 128, 0.3);">/</span>
+        <span>BTECH CSE '29</span>
+      </div>
+
+      <!-- Hold to Accelerate -->
+      <button id="hp-hold-btn" type="button" class="hp-hold-btn" aria-label="Hold to accelerate build animation">
+        <span style="width: 6px; height: 6px; border-radius: 9999px; background-color: rgba(138, 136, 128, 0.6); transition: background-color 0.2s;"></span>
+        <span id="hp-hold-text">HOLD TO BUILD [SPACE]</span>
+      </button>
+
+      <!-- Skip Button -->
+      <button id="hp-skip-btn" type="button" class="hp-skip-btn" aria-label="Skip introduction animation">
+        SKIP [ESC] ↵
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      if (window.__introDone) return;
+      var overlay = document.getElementById('hp-intro-overlay');
+      if (!overlay) return;
+
+      var arena = document.getElementById('hp-intro-arena');
+      var counterEl = document.getElementById('hp-intro-counter');
+      var taglineEl = document.getElementById('hp-intro-tagline');
+      var holdBtn = document.getElementById('hp-hold-btn');
+      var holdText = document.getElementById('hp-hold-text');
+      var skipBtn = document.getElementById('hp-skip-btn');
+
+      var TAGLINES = [
+        'FULL-STACK ARCHITECT',
+        'UI/UX DESIGNER',
+        'SYSTEMS DEVELOPER',
+        'CREATIVE CODER'
+      ];
+
+      var progress = 0;
+      var isHolding = false;
+      var isRevealing = false;
+      var animFrame = null;
+      var lastTime = null;
+      var tiltX = 0, tiltY = 0, rx = 0, ry = 0;
+
+      function getTargetCoords() {
+        var anchor = document.getElementById('hero-monogram-anchor');
+        var tx = window.innerWidth / 2;
+        var ty = window.innerHeight * 0.48;
+        var tScale = 0.45;
+        if (anchor) {
+          var rect = anchor.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            tx = rect.left + rect.width / 2;
+            ty = rect.top + rect.height / 2;
+            var dim = Math.min(rect.width * 0.48, rect.height * 0.48);
+            tScale = Math.max(0.2, Math.min(0.9, dim / 140));
+          }
+        }
+        return { x: tx, y: ty, scale: tScale };
+      }
+
+      function triggerReveal() {
+        if (isRevealing) return;
+        isRevealing = true;
+        if (animFrame) cancelAnimationFrame(animFrame);
+
+        var coords = getTargetCoords();
+        var dx = coords.x - window.innerWidth / 2;
+        var dy = coords.y - window.innerHeight / 2;
+
+        overlay.style.setProperty('--target-x', coords.x + 'px');
+        overlay.style.setProperty('--target-y', coords.y + 'px');
+        overlay.style.setProperty('--dx', dx + 'px');
+        overlay.style.setProperty('--dy', dy + 'px');
+        overlay.style.setProperty('--target-scale', coords.scale);
+        overlay.classList.add('hp-intro-revealing');
+
+        window.dispatchEvent(new CustomEvent('hp-intro-reveal-start', {
+          detail: { targetX: coords.x, targetY: coords.y, duration: 1400 }
+        }));
+
+        setTimeout(function() {
+          window.__introDone = true;
+          window.dispatchEvent(new CustomEvent('hp-intro-done'));
+          if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        }, 1300);
+      }
+
+      // Pointer tilt physics
+      window.addEventListener('pointermove', function(e) {
+        if (isRevealing) return;
+        var nx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+        var ny = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+        tiltX = nx * 10;
+        tiltY = ny * 10;
+        rx = -ny * 6;
+        ry = nx * 6;
+        if (arena && !isRevealing) {
+          arena.style.transform = 'perspective(700px) translate3d(' + tiltX.toFixed(1) + 'px, ' + tiltY.toFixed(1) + 'px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)';
+        }
+      }, { passive: true });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', function(e) {
+        if (isRevealing) return;
+        if (e.key === 'Escape' || e.key === 'Enter') {
+          e.preventDefault();
+          triggerReveal();
+        } else if (e.code === 'Space' && !e.repeat) {
+          e.preventDefault();
+          isHolding = true;
+          if (holdBtn) holdBtn.classList.add('hp-holding');
+          if (holdText) holdText.textContent = 'BUILDING 2.0x';
+        }
+      });
+
+      window.addEventListener('keyup', function(e) {
+        if (e.code === 'Space') {
+          isHolding = false;
+          if (holdBtn) holdBtn.classList.remove('hp-holding');
+          if (holdText) holdText.textContent = 'HOLD TO BUILD [SPACE]';
+        }
+      });
+
+      if (holdBtn) {
+        var setHold = function(h) {
+          isHolding = h;
+          if (h) {
+            holdBtn.classList.add('hp-holding');
+            if (holdText) holdText.textContent = 'BUILDING 2.0x';
+          } else {
+            holdBtn.classList.remove('hp-holding');
+            if (holdText) holdText.textContent = 'HOLD TO BUILD [SPACE]';
+          }
+        };
+        holdBtn.addEventListener('pointerdown', function() { setHold(true); });
+        holdBtn.addEventListener('pointerup', function() { setHold(false); });
+        holdBtn.addEventListener('pointercancel', function() { setHold(false); });
+      }
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function() { triggerReveal(); });
+      }
+
+      // Font ready + critical image decode before unpausing progress loop
+      var fontReady = document.fonts ? document.fonts.ready : Promise.resolve();
+      var fontTimeout = new Promise(function(r) { setTimeout(r, 600); });
+      var imgPromise = Promise.resolve();
+      var logoImg = new Image();
+      logoImg.src = '/brand/logo-mark-256.webp';
+      if (logoImg.decode) {
+        imgPromise = logoImg.decode().catch(function() {});
+      }
+
+      Promise.all([Promise.race([fontReady, fontTimeout]), imgPromise]).then(function() {
+        lastTime = performance.now();
+
+        function loop(now) {
+          if (isRevealing) return;
+          var dt = Math.min(now - lastTime, 64);
+          lastTime = now;
+          var speed = isHolding ? 0.085 : 0.042;
+          progress = Math.min(100, progress + dt * speed);
+
+          if (counterEl) {
+            counterEl.textContent = String(Math.floor(progress)).padStart(3, '0') + '°';
+          }
+          if (taglineEl) {
+            var idx = Math.min(TAGLINES.length - 1, Math.floor((progress / 100) * TAGLINES.length));
+            if (taglineEl.textContent !== TAGLINES[idx]) {
+              taglineEl.textContent = TAGLINES[idx];
+            }
+          }
+
+          var paths = overlay.querySelectorAll('.hp-wire-path');
+          var offset = (1 - progress / 100) * 200;
+          for (var i = 0; i < paths.length; i++) {
+            paths[i].style.strokeDashoffset = offset;
+          }
+
+          var centerDot = document.getElementById('hp-center-dot');
+          if (centerDot) {
+            centerDot.style.opacity = progress > 30 ? '1' : '0';
+          }
+
+          if (progress < 100) {
+            animFrame = requestAnimationFrame(loop);
+          } else {
+            triggerReveal();
+          }
+        }
+
+        animFrame = requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+
+  <div id="root"></div>
+  <!-- React Entry -->
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
