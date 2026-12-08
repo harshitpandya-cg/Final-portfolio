@@ -1,9 +1,14 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion, useInView, useScroll } from 'framer-motion';
 
 const SectionGap = () => {
   const prefersReduced = useReducedMotion();
   const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { amount: 0.1 });
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
 
   // Subtle cursor-responsive offset (max ±4px, zero React setState)
   const rawX = useMotionValue(0);
@@ -53,24 +58,51 @@ const SectionGap = () => {
           className="w-2 h-[1.5px] bg-[#F0552D]/80 shrink-0"
         />
 
-        {/* Center interactive diamond */}
+        {/* Center Animated Orbital Element with Scroll Progress */}
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.8, y: 10 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           style={prefersReduced ? undefined : { x: springX, y: springY }}
-          className="relative flex items-center justify-center shrink-0"
+          className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0"
         >
-          <motion.div
-            initial={prefersReduced ? false : { rotate: 0 }}
-            whileInView={{ rotate: 45 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="w-3.5 h-3.5 border border-[#8A8880]/50 bg-[var(--ink-bg,#0B0B08)] flex items-center justify-center transition-colors duration-300 group-hover/gap:border-[#F0552D]"
+          {/* Scroll-progress SVG ring */}
+          <svg
+            viewBox="0 0 32 32"
+            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
           >
-            <span className="w-1 h-1 rounded-full bg-[#F0552D] transition-transform duration-300 group-hover/gap:scale-125" />
-          </motion.div>
+            <circle
+              cx="16"
+              cy="16"
+              r="14"
+              fill="none"
+              stroke="rgba(138,136,128,0.35)"
+              strokeWidth="1"
+            />
+            <motion.circle
+              cx="16"
+              cy="16"
+              r="14"
+              fill="none"
+              stroke="#F0552D"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              style={{ pathLength: prefersReduced ? 1 : scrollYProgress }}
+            />
+          </svg>
+
+          {/* Continuously orbiting coral particle (paused when offscreen) */}
+          <div
+            className={`absolute inset-0 pointer-events-none ${
+              !prefersReduced && isInView ? 'animate-[spin_10s_linear_infinite]' : ''
+            }`}
+          >
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#F0552D]" />
+          </div>
+
+          {/* Tiny central point */}
+          <span className="w-1 h-1 rounded-full bg-[#F0552D]/85 transition-transform duration-300 group-hover/gap:scale-125" />
         </motion.div>
 
         {/* Right coral accent tick */}

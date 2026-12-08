@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { GraduationCap, School } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
-import Carousel3D from './Carousel3D';
+import ServicesBackground from './ServicesBackground';
 
 const services = [
   {
@@ -60,25 +59,15 @@ const education = [
 ];
 
 const ServicesAcademics = () => {
-  const prefersReduced = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== 'undefined') return window.innerWidth < 768;
-    return false;
-  });
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   return (
     <section
       id="services"
       data-theme="ink"
-      className="relative py-24 sm:py-32 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/20"
+      className="relative py-24 sm:py-32 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/20 overflow-hidden"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16">
+      <ServicesBackground />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-[#8A8880]/20 mb-16">
@@ -102,40 +91,53 @@ const ServicesAcademics = () => {
           </p>
         </div>
 
-        {/* Services 3D Rotating Card Carousel */}
-        <div className="mb-20">
-          <Carousel3D
-            items={services}
-            isMobile={isMobile}
-            prefersReduced={prefersReduced}
-            minHeightClass="min-h-[420px] lg:min-h-[450px]"
-            renderCard={(service) => (
-              <div className="border border-[#8A8880]/25 rounded-2xl p-6 sm:p-8 bg-[#0B0B08] flex flex-col justify-between gap-6 group hover:border-[#F0552D]/60 transition-colors duration-200 shadow-[0_20px_50px_rgba(0,0,0,0.55)] min-h-[360px]">
-                <div>
-                  <span className="font-mono text-xs text-[#F0552D] font-bold block mb-3">
-                    {service.number} // {service.tag}
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#E6E4DE] group-hover:text-[#F0552D] transition-colors mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#8A8880] font-light leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
+        {/* Services Simple Static Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+          {services.map((service) => (
+            <div
+              key={service.number}
+              onPointerMove={(e) => {
+                if (e.pointerType !== 'mouse') return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+              }}
+              className="relative overflow-hidden border border-[#8A8880]/25 rounded-2xl p-6 sm:p-8 bg-[#0B0B08] flex flex-col justify-between gap-6 group md:hover:-translate-y-1 md:hover:scale-[1.01] md:hover:border-[#F0552D]/75 md:hover:bg-[#12120E] transition-[transform,border-color,background-color] duration-[550ms] md:hover:duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none"
+            >
+              {/* Pointer-following radial coral highlight (desktop mouse only) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 md:group-hover:opacity-100 transition-opacity duration-[550ms] md:group-hover:duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden"
+                style={{
+                  background:
+                    'radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(240, 85, 45, 0.11), transparent 70%)',
+                }}
+              />
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#8A8880]/15">
-                  {service.skills.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded bg-[#E6E4DE]/5 text-[#E6E4DE] font-mono text-[10px] uppercase tracking-wider"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
+              <div className="relative z-10">
+                <span className="font-mono text-xs text-[#F0552D] font-bold block mb-3">
+                  {service.number} // {service.tag}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#E6E4DE] group-hover:text-[#F0552D] transition-colors duration-300 mb-4">
+                  {service.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#8A8880] font-light leading-relaxed">
+                  {service.description}
+                </p>
               </div>
-            )}
-          />
+
+              <div className="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-[#8A8880]/15">
+                {service.skills.map((s) => (
+                  <span
+                    key={s}
+                    className="px-2.5 py-1 rounded bg-[#E6E4DE]/5 text-[#E6E4DE] font-mono text-[10px] uppercase tracking-wider"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Academics Section with Small Square Frames */}
@@ -151,9 +153,24 @@ const ServicesAcademics = () => {
             {education.map((item, idx) => (
               <div
                 key={idx}
-                className="border border-[#8A8880]/20 rounded-2xl p-6 sm:p-8 bg-[#0B0B08] flex flex-col justify-between hover:border-[#8A8880]/40 transition-colors shadow-lg"
+                onPointerMove={(e) => {
+                  if (e.pointerType !== 'mouse') return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                }}
+                className="relative overflow-hidden border border-[#8A8880]/20 rounded-2xl p-6 sm:p-8 bg-[#0B0B08] flex flex-col justify-between group md:hover:-translate-y-1 md:hover:scale-[1.01] md:hover:border-[#F0552D]/75 md:hover:bg-[#12120E] transition-[transform,border-color,background-color] duration-[550ms] md:hover:duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <div>
+                {/* Pointer-following radial coral highlight (desktop mouse only) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 md:group-hover:opacity-100 transition-opacity duration-[550ms] md:group-hover:duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden"
+                  style={{
+                    background:
+                      'radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(240, 85, 45, 0.11), transparent 70%)',
+                  }}
+                />
+                <div className="relative z-10">
                   <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#8A8880] mb-6">
                     <span className="text-[#F0552D] font-bold">{item.period}</span>
                     {/* Small Square Institution Badge */}

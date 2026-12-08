@@ -349,7 +349,7 @@ const Navbar = () => {
                     : 'border-[#0B0B08]/30 text-[#0B0B08] hover:border-[#D63B13] hover:bg-[#D63B13] hover:text-[#E6E4DE]'
                 }`}
               >
-                <span className="font-semibold">Get in touch</span>
+                <span className="font-semibold">Let's Collaborate</span>
                 <ArrowUpRight
                   size={13}
                   className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -513,7 +513,7 @@ const Navbar = () => {
                   onClick={(e) => handleMenuLinkClick(e, '#contact')}
                   className="px-5 py-2.5 rounded-full bg-[#F0552D] text-[#0B0B08] font-bold hover:bg-[#E6E4DE] transition-colors cursor-pointer"
                 >
-                  Get in touch ↗
+                  Let's Collaborate ↗
                 </a>
                 <a
                   href="mailto:harshitpandya073@gmail.com"

@@ -91,31 +91,43 @@ const Logo = ({
         />
       )}
 
-      {/* Pure Logo Mark: No square background box or outer square border */}
-      {!hasError ? (
-        <img
-          src={baseSrc}
-          srcSet={srcSet}
-          sizes={`${size}px`}
-          width={size}
-          height={size}
-          decoding="async"
-          alt={alt}
-          onError={() => setHasError(true)}
-          className="relative z-10 w-full h-full object-contain block drop-shadow-sm"
+      {/* Pure Transparent SVG Logo Mark: No square background box */}
+      <svg
+        viewBox="0 0 100 100"
+        width={size}
+        height={size}
+        role="img"
+        aria-label={alt}
+        className="relative z-10 w-full h-full block drop-shadow-sm"
+      >
+        {/* Left stem of H */}
+        <rect x="10" y="16" width="14" height="68" rx="1.5" fill="currentColor" stroke="#0B0B08" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="text-[#E6E4DE]" />
+        {/* H crossbar left */}
+        <path d="M24 44 H41 L35 56 H24 Z" fill="currentColor" stroke="#0B0B08" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="text-[#E6E4DE]" />
+        {/* Right stem of H (split top & bottom) */}
+        <rect x="43" y="16" width="14" height="22" rx="1.5" fill="currentColor" stroke="#0B0B08" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="text-[#E6E4DE]" />
+        <rect x="43" y="66" width="14" height="18" rx="1.5" fill="currentColor" stroke="#0B0B08" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="text-[#E6E4DE]" />
+        {/* Coral connecting bolt */}
+        <path
+          d="M41 44 H57 L63 38 V30 H73 V42 L57 58 V66 H43 V56 H35 Z"
+          fill="#F0552D"
+          stroke="#0B0B08"
+          strokeWidth="3.5"
+          strokeLinejoin="round"
+          paintOrder="stroke"
         />
-      ) : (
-        /* Graceful Fallback Tile with letters "HP" */
-        <div
-          className="w-full h-full flex items-center justify-center font-mono font-bold text-[#E6E4DE] bg-[#0D0C0B] rounded-lg border border-[rgba(240,85,45,0.28)]"
-          style={{
-            fontSize: `${Math.max(10, Math.round(size * 0.38))}px`,
-          }}
-        >
-          <span className="text-[#F0552D] tracking-tighter">H</span>
-          <span className="text-[#E6E4DE] tracking-tighter">P</span>
-        </div>
-      )}
+        {/* Single unified P shape (no overlapping seam) */}
+        <path
+          fillRule="evenodd"
+          d="M63 16 H81 C92 16 98 23 98 35 C98 47 92 54 81 54 H75 V84 H63 V16 Z M75 27 V43 H80 C84 43 86 40 86 35 C86 30 84 27 80 27 H75 Z"
+          fill="currentColor"
+          stroke="#0B0B08"
+          strokeWidth="4"
+          strokeLinejoin="round"
+          paintOrder="stroke"
+          className="text-[#E6E4DE]"
+        />
+      </svg>
     </div>
   );
 };

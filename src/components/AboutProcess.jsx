@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { PhotoFrame } from './Frames';
-import profilePhoto from '../assets/Profile image.jpeg';
+import AboutPhotoDeck from './AboutPhotoDeck';
 
 /**
  * Shared Content Component rendered identically for both Paper and Blueprint layers.
@@ -128,14 +127,16 @@ const AboutContent = ({ variant = 'paper' }) => {
           </div>
         </div>
 
-        {/* Right Column: Profile Photo in PhotoFrame */}
+        {/* Right Column: Auto-Rotating 3-Photo Deck (rendered once in paper layer; static coral outline in blueprint layer) */}
         <div className="block md:col-span-4 md:pl-4 lg:pl-8 mt-6 md:mt-0">
-          <PhotoFrame
-            src={profilePhoto}
-            alt="Harshit Pandya"
-            caption="HP — Gandhinagar, IN"
-            className="w-full max-w-[280px] mx-auto"
-          />
+          {isBlueprint ? (
+            <div
+              className="mx-auto w-[min(78vw,320px)] md:w-[clamp(260px,26vw,380px)] aspect-[1/1.1] rounded-2xl border border-[#F0552D]/35"
+              aria-hidden="true"
+            />
+          ) : (
+            <AboutPhotoDeck />
+          )}
         </div>
       </div>
     </div>
@@ -246,8 +247,28 @@ const AboutProcess = () => {
             <rect width="100%" height="100%" fill="url(#bpGrid)" />
 
             {/* Concentric Guides kept inside frame */}
-            <circle cx="75%" cy="40%" r="140" fill="none" stroke="#F0552D" strokeWidth="1" strokeDasharray="4 8" />
-            <circle cx="75%" cy="40%" r="220" fill="none" stroke="#8A8880" strokeWidth="0.75" strokeDasharray="6 12" />
+            <circle
+              cx="75%"
+              cy="40%"
+              r="140"
+              fill="none"
+              stroke="#F0552D"
+              strokeWidth="1"
+              strokeDasharray="4 8"
+              style={{ transformOrigin: '75% 40%' }}
+              className="animate-[spin_36s_linear_infinite]"
+            />
+            <circle
+              cx="75%"
+              cy="40%"
+              r="220"
+              fill="none"
+              stroke="#8A8880"
+              strokeWidth="0.75"
+              strokeDasharray="6 12"
+              style={{ transformOrigin: '75% 40%' }}
+              className="animate-[spin_52s_linear_infinite_reverse]"
+            />
             <line x1="0" y1="40%" x2="100%" y2="40%" stroke="#F0552D" strokeWidth="0.5" strokeDasharray="3 6" />
             <line x1="75%" y1="0" x2="75%" y2="100%" stroke="#F0552D" strokeWidth="0.5" strokeDasharray="3 6" />
             <circle cx="75%" cy="40%" r="6" fill="#F0552D" />
