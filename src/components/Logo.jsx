@@ -98,7 +98,7 @@ const Logo = ({
         height={size}
         role="img"
         aria-label={alt}
-        className="relative z-10 w-full h-full block drop-shadow-sm"
+        className="hp-logo-svg relative z-10 w-full h-full block drop-shadow-sm"
       >
         {/* Left stem of H */}
         <rect x="10" y="16" width="14" height="68" rx="1.5" fill="currentColor" stroke="#0B0B08" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" className="text-[#E6E4DE]" />

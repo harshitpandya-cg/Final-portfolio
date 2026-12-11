@@ -371,3 +371,12 @@ html:not([data-vt="true"]) .site-frame {
 
 
 
+
+/* Light-theme-only thicker, crisp deep-charcoal outline for HP logo */
+html[data-mode="light"] .hp-logo-svg rect,
+html[data-mode="light"] .hp-logo-svg path {
+  stroke: #141410;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
