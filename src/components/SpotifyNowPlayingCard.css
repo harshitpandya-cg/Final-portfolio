@@ -1,0 +1,69 @@
+@keyframes eqBarBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.snp-eq-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: #F0552D;
+  transform-origin: bottom;
+  transform: scaleY(0.28);
+  transition: transform 0.25s ease;
+}
+
+.snp-card[data-active='true'] .snp-eq-bar {
+  animation-name: eqBarBounce;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snp-card[data-active='true'] .snp-eq-bar {
+    animation: none;
+    transform: scaleY(0.45);
+  }
+}
+
+.snp-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.snp-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg) translateX(-120%);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.snp-card[data-active='true'] .snp-sheen::after {
+  transform: rotate(25deg) translateX(420%);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snp-sheen::after {
+    display: none;
+  }
+}

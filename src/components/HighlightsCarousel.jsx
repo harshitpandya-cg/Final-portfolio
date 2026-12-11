@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, Trophy, Code2 } from 'lucide-react';
+import SpotifyNowPlayingCard from './SpotifyNowPlayingCard';
 
 const highlights = [
   {
@@ -178,7 +179,7 @@ const HighlightsCarousel = () => {
         MozOsxFontSmoothing: 'grayscale',
         textRendering: 'geometricPrecision',
       }}
-      className="relative py-28 sm:py-36 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/25"
+      className="relative z-20 pt-6 sm:pt-8 pb-8 sm:pb-12 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/25"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16">
         {/* Section Header */}
@@ -355,6 +356,11 @@ const HighlightsCarousel = () => {
               </motion.div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Tilted Spotify "Now Playing" Card (Right on >=1100px, below tags on <1100px) */}
+          <div className="min-[1100px]:absolute min-[1100px]:-right-4 xl:-right-8 min-[1100px]:top-0 z-20">
+            <SpotifyNowPlayingCard sectionRef={sectionRef} />
+          </div>
         </div>
       </div>
 
