@@ -1,0 +1,16 @@
+.sv-parallax {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.sv-scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  will-change: transform;
+}
+
+.sv-scroller span {
+  flex-shrink: 0;
+}

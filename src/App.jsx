@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Work from './components/Work';
 import AboutProcess from './components/AboutProcess';
+import AboutMarqueeBand from './components/AboutMarqueeBand';
 import Skills from './components/Skills';
 import HighlightsCarousel from './components/HighlightsCarousel';
 import Honors from './components/Honors';
@@ -191,8 +192,11 @@ const App = () => {
             {/* 02. Work / Projects (Paper #E6E4DE) */}
             <Work />
 
-            {/* 03. About & Process (Paper → Ink Blueprint + Diagonal Slash Reveal) */}
+            {/* 03. About & Process (Ink #0B0B08) */}
             <AboutProcess />
+
+            {/* 03b. ScrollVelocity Roles Marquee Band */}
+            <AboutMarqueeBand />
 
             {/* 04. Skills / Arsenal (Ink #0B0B08) */}
             <Skills />
