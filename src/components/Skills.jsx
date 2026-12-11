@@ -24,6 +24,7 @@ import {
 import { Code2, Server, Wrench, Cpu, Sparkles } from 'lucide-react';
 import SaturnCanvas from './SaturnCanvas';
 import DeveloperSystemsConsole from './DeveloperSystemsConsole';
+import SkillsLogoLoop from './SkillsLogoLoop';
 
 // ── Existing 27 skills partitioned into 4 approved categories ──
 const categories = [
@@ -191,7 +192,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="skills-section relative w-full bg-[var(--ink-bg,#0B0B08)] text-[var(--ink-text,#E6E4DE)] py-20 sm:py-28 lg:py-32 px-5 sm:px-8 md:px-12 lg:px-16 transition-colors duration-300"
+      className="skills-section relative w-full bg-[var(--ink-bg,#0B0B08)] text-[var(--ink-text,#E6E4DE)] pt-10 sm:pt-14 pb-4 sm:pb-6 px-5 sm:px-8 md:px-12 lg:px-16 transition-colors duration-300"
     >
       <div className="max-w-[1320px] mx-auto">
         {/* Section Header */}
@@ -440,6 +441,9 @@ const Skills = () => {
             </div>
           </motion.div>
         </div>
+
+        {/* Slim Scrolling Logo Strip at Bottom of Skills Section */}
+        <SkillsLogoLoop categories={categories} />
       </div>
     </section>
   );
