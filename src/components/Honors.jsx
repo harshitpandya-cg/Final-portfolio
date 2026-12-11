@@ -453,7 +453,7 @@ const Honors = () => {
     <section
       id="honors"
       data-theme="ink"
-      className="relative py-28 sm:py-36 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/25"
+      className="relative py-10 sm:py-14 bg-[#0B0B08] text-[#E6E4DE] select-none scroll-mt-24 border-t border-[#8A8880]/25"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16">
         
