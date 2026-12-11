@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { smoothScrollTo } from '../utils/smoothScroll';
 import Logo from './Logo';
+
+const StaggeredMenu = lazy(() => import('./StaggeredMenu/StaggeredMenu'));
 
 const Navbar = () => {
   const [activeTheme, setActiveTheme] = useState('ink'); // 'ink' | 'paper'
@@ -357,47 +358,8 @@ const Navbar = () => {
               </a>
             </div>
 
-            {/* Compact Hamburger Button (Scales & fades in when isCompact) */}
-            <div
-              className="transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
-              style={{
-                opacity: isCompact ? 1 : 0,
-                transform: isCompact ? 'scale(1)' : 'scale(0.8)',
-                pointerEvents: isCompact ? 'auto' : 'none',
-              }}
-            >
-              <button
-                ref={buttonRef}
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-expanded={menuOpen}
-                aria-controls="fullscreen-menu"
-                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors duration-250 cursor-pointer shadow-lg backdrop-blur-md relative overflow-hidden ${
-                  isLightMode
-                    ? 'bg-[#0B0B08] border-[#0B0B08]/40 text-[#E6E4DE] hover:border-[#F0552D]'
-                    : isInk
-                    ? 'bg-[#E6E4DE] border-[#E6E4DE]/40 text-[#0B0B08] hover:border-[#F0552D]'
-                    : 'bg-[#0B0B08] border-[#0B0B08]/40 text-[#E6E4DE] hover:border-[#D63B13]'
-                }`}
-              >
-                <span
-                  className={`absolute w-5 h-[1.5px] transition-transform duration-300 ease-in-out ${
-                    isLightMode ? 'bg-[#E6E4DE]' : isInk ? 'bg-[#0B0B08]' : 'bg-[#E6E4DE]'
-                  }`}
-                  style={{
-                    transform: menuOpen ? 'rotate(45deg)' : 'translateY(-3.5px)',
-                  }}
-                />
-                <span
-                  className={`absolute w-5 h-[1.5px] transition-transform duration-300 ease-in-out ${
-                    isLightMode ? 'bg-[#E6E4DE]' : isInk ? 'bg-[#0B0B08]' : 'bg-[#E6E4DE]'
-                  }`}
-                  style={{
-                    transform: menuOpen ? 'rotate(-45deg)' : 'translateY(3.5px)',
-                  }}
-                />
-              </button>
-            </div>
+            {/* StaggeredMenu toggle occupies top-right */}
+            <div className="w-[96px] h-[44px] shrink-0" aria-hidden="true" />
           </div>
 
           {/* Simultaneous Scroll Completion Progress Line (Full Nav state) */}
@@ -424,126 +386,59 @@ const Navbar = () => {
         )}
       </div>
 
-      {/* FULL-SCREEN MENU OVERLAY (Ink #0B0B08 with Film Grain & Circular Wipe) */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id="fullscreen-menu"
-            ref={menuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site Navigation Menu"
-            initial={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 44px) 44px)' }}
-            animate={{ opacity: 1, clipPath: 'circle(150% at calc(100% - 44px) 44px)' }}
-            exit={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 44px) 44px)' }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[400] bg-[#0B0B08] text-[#E6E4DE] flex flex-col justify-between p-6 sm:p-10 md:p-16 select-none overflow-y-auto"
-          >
-            {/* Film Grain inside menu */}
-            <div className="noise-overlay pointer-events-none" aria-hidden="true" />
-
-            {/* Menu Header: Top Bar */}
-            <div className="w-full flex items-center justify-between z-10 shrink-0">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.25, duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
-              >
-                <Logo size={56} glow alt="Harshit Pandya logo" />
-              </motion.div>
-
-              {/* Close Button matching Hamburger */}
-              <button
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-                className="w-11 h-11 rounded-full border border-[#E6E4DE]/40 bg-[#E6E4DE] text-[#0B0B08] flex items-center justify-center hover:bg-[#F0552D] hover:text-white transition-colors cursor-pointer shadow-xl relative"
-              >
-                <span className="absolute w-5 h-[1.5px] bg-current rotate-45" />
-                <span className="absolute w-5 h-[1.5px] bg-current -rotate-45" />
-              </button>
+      {/* STAGGERED MENU (Lazy-loaded GSAP menu) */}
+      <Suspense fallback={null}>
+        <StaggeredMenu
+          position="right"
+          isFixed
+          displayItemNumbering
+          displaySocials
+          showLogo={false}
+          logoNode={<Logo size={48} glow alt="Harshit Pandya logo" />}
+          toggleVisible={isCompact || isMobile}
+          colors={isLightMode ? ["#F0552D", "#D9D6CE"] : ["#F0552D", "#1C1B17"]}
+          accentColor="#F0552D"
+          menuButtonColor={isLightMode ? '#0B0B08' : '#E6E4DE'}
+          openMenuButtonColor={isLightMode ? "#0B0B08" : "#E6E4DE"}
+          items={[
+            { label: "Work", ariaLabel: "Navigate to Work section", link: "#work" },
+            { label: "About", ariaLabel: "Navigate to About section", link: "#about" },
+            { label: "Skills", ariaLabel: "Navigate to Skills section", link: "#skills" },
+            { label: "Contact", ariaLabel: "Navigate to Contact section", link: "#contact" }
+          ]}
+          socialItems={[
+            { label: "GitHub", link: "https://github.com/harshitpandya-cg", external: true },
+            { label: "LinkedIn", link: "https://www.linkedin.com/in/harshitpandya2911/", external: true },
+            { label: "Email", link: "mailto:harshitpandya073@gmail.com", external: false }
+          ]}
+          footer={
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>harshitpandya073@gmail.com</span>
+              <span>Gandhinagar · {currentTime} IST</span>
             </div>
-
-            {/* Center: Huge Display Navigation Links */}
-            <nav className="my-auto py-8 flex flex-col space-y-3 sm:space-y-5 z-10">
-              {navLinks.map((link, idx) => {
-                const isHovered = hoveredLink === link.name;
-                const isOtherHovered = hoveredLink !== null && !isHovered;
-
-                return (
-                  <div key={link.name} className="overflow-hidden">
-                    <motion.div
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: '0%', opacity: 1 }}
-                      transition={{
-                        duration: 0.5,
-                        delay: 0.12 + idx * 0.07,
-                        ease: [0.19, 1, 0.22, 1],
-                      }}
-                    >
-                      <a
-                        href={link.href}
-                        onClick={(e) => handleMenuLinkClick(e, link.href)}
-                        onMouseEnter={() => setHoveredLink(link.name)}
-                        onMouseLeave={() => setHoveredLink(null)}
-                        className={`group inline-flex items-baseline transition-all duration-300 cursor-pointer ${
-                          isOtherHovered ? 'opacity-30' : 'opacity-100'
-                        } ${isHovered ? 'translate-x-4' : 'translate-x-0'}`}
-                      >
-                        <span className="font-mono text-base sm:text-2xl md:text-3xl text-[#F0552D] font-bold mr-4 sm:mr-8">
-                          {link.index}
-                        </span>
-                        <span
-                          className="font-semibold tracking-[-0.04em] text-[#E6E4DE] group-hover:text-[#F0552D] transition-colors"
-                          style={{ fontSize: 'clamp(44px, min(8vw, 12vh), 110px)', lineHeight: 0.95 }}
-                        >
-                          {link.name}
-                        </span>
-                      </a>
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </nav>
-
-            {/* Bottom Row: Pill, Email, Socials, Local Time */}
-            <div className="pt-8 border-t border-[#8A8880]/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 font-mono text-xs text-[#8A8880] uppercase tracking-widest z-10 shrink-0">
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                <a
-                  href="#contact"
-                  onClick={(e) => handleMenuLinkClick(e, '#contact')}
-                  className="px-5 py-2.5 rounded-full bg-[#F0552D] text-[#0B0B08] font-bold hover:bg-[#E6E4DE] transition-colors cursor-pointer"
-                >
-                  Let's Collaborate ↗
-                </a>
-                <a
-                  href="mailto:harshitpandya073@gmail.com"
-                  className="hover:text-[#F0552D] transition-colors lowercase cursor-pointer"
-                >
-                  harshitpandya073@gmail.com
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-                <div className="flex items-center gap-4">
-                  {socials.map((s) => (
-                    <a
-                      key={s.name}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[#F0552D] transition-colors cursor-pointer"
-                      aria-label={s.name}
-                    >
-                      {s.icon}
-                    </a>
-                  ))}
-                </div>
-                <span>Gandhinagar, IN • {currentTime} IST</span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          }
+          onItemClick={(item, e, close) => {
+            e.preventDefault();
+            close();
+            setTimeout(() => {
+              smoothScrollTo(item.link, { offset: -70 });
+              if (window.history?.replaceState) {
+                window.history.replaceState(null, "", item.link);
+              }
+            }, 330);
+          }}
+          onMenuOpen={() => {
+            setMenuOpen(true);
+            window.lenis?.stop();
+            document.documentElement.setAttribute("data-menu-open", "true");
+          }}
+          onMenuClose={() => {
+            setMenuOpen(false);
+            window.lenis?.start();
+            document.documentElement.removeAttribute("data-menu-open");
+          }}
+        />
+      </Suspense>
     </>
   );
 };
