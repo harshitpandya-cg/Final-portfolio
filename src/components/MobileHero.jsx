@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Download, Eye, ChevronDown } from 'lucide-react';
-import resumeFile from '../assets/Harshit_Pandya_Resume.pdf';
+const RESUME_URL = "https://drive.google.com/file/d/1qLx-nWtOFreCrE6dYvRPkkVASpIhnuj6/view?usp=sharing";
 
 const MobileHero = () => {
   const containerRef = useRef(null);
@@ -383,7 +383,7 @@ const MobileHero = () => {
           </a>
 
           <a
-            href={resumeFile}
+            href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3 py-2 rounded-full border border-[var(--ink-border,rgba(138,136,128,0.3))] text-[var(--ink-text,#E6E4DE)] font-mono text-[10px] uppercase tracking-wider active:scale-95 transition-colors flex items-center gap-1"
@@ -393,8 +393,8 @@ const MobileHero = () => {
           </a>
 
           <a
-            href={resumeFile}
-            download="Harshit_Pandya_Resume.pdf"
+            href={RESUME_URL}
+            target="_blank" rel="noopener noreferrer"
             className="px-3 py-2 rounded-full border border-[var(--ink-border,rgba(138,136,128,0.3))] text-[var(--ink-text,#E6E4DE)] font-mono text-[10px] uppercase tracking-wider active:scale-95 transition-colors flex items-center gap-1"
           >
             <Download size={11} />

@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, Download, Eye } from 'lucide-react';
 import HeroMonogramCanvas from './HeroMonogramCanvas';
-import resumeFile from '../assets/Harshit_Pandya_Resume.pdf';
+
+const RESUME_URL = 'https://drive.google.com/file/d/1qLx-nWtOFreCrE6dYvRPkkVASpIhnuj6/view?usp=sharing';
 
 const DesktopHero = () => {
   const containerRef = useRef(null);
@@ -281,7 +282,7 @@ const DesktopHero = () => {
               </a>
 
               <a
-                href={resumeFile}
+                href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-full border border-[var(--ink-border,rgba(138,136,128,0.3))] text-[var(--ink-text,#E6E4DE)] font-mono text-[10px] sm:text-[11px] uppercase tracking-widest hover:border-[var(--coral,#F0552D)] hover:text-[var(--coral,#F0552D)] transition-colors flex items-center gap-1.5"
@@ -291,8 +292,8 @@ const DesktopHero = () => {
               </a>
 
               <a
-                href={resumeFile}
-                download="Harshit_Pandya_Resume.pdf"
+                href={RESUME_URL}
+                target="_blank" rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-full border border-[var(--ink-border,rgba(138,136,128,0.3))] text-[var(--ink-text,#E6E4DE)] font-mono text-[10px] sm:text-[11px] uppercase tracking-widest hover:border-[var(--coral,#F0552D)] hover:text-[var(--coral,#F0552D)] transition-colors flex items-center gap-1.5"
               >
                 <Download size={13} />
