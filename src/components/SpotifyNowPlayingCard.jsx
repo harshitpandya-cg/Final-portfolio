@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-moti
 import './SpotifyNowPlayingCard.css';
 
 const SPOTIFY_EMBED_URL =
-  'https://open.spotify.com/embed/track/0ct6r3EGTcMLPtrXHDvVjc?utm_source=generator&si=c82dae9f9c93403d';
+  'https://open.spotify.com/embed/track/0ct6r3EGTcMLPtrXHDvVjc?utm_source=generator&theme=0&si=c82dae9f9c93403d';
 
 const SpotifyNowPlayingCard = ({ sectionRef }) => {
   const cardRef = useRef(null);
@@ -29,7 +29,7 @@ const SpotifyNowPlayingCard = ({ sectionRef }) => {
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
 
-  const springCfg = { stiffness: 120, damping: 18 };
+  const springCfg = { stiffness: 85, damping: 20, mass: 0.9 };
   const rotateX = useSpring(rawRotateX, springCfg);
   const rotateY = useSpring(rawRotateY, springCfg);
 
@@ -90,14 +90,14 @@ const SpotifyNowPlayingCard = ({ sectionRef }) => {
     return (
       <aside aria-label="Song I'm listening to" className="mt-8 w-full">
         <div
-          className="snp-card relative rounded-[20px] border-[1.5px] border-[#F0552D] p-3 text-[#0B0B08] shadow-[0_18px_40px_rgba(240,85,45,0.14)]"
-          style={{ background: '#FFFFFF' }}
+          className="snp-card relative rounded-[20px] border border-white/15 hover:border-white/30 p-3 text-[#E6E4DE] transition-[background-color,border-color] duration-300"
+          style={{ background: 'rgba(14, 14, 12, 0.76)' }}
         >
           <div className="flex items-center justify-between mb-2 px-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1C1B17] font-semibold">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A8880] font-semibold">
               ON REPEAT
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[#1DB954]">
+            <span className="font-mono text-[11px] font-semibold text-[#1ED760]">
               Spotify
             </span>
           </div>
@@ -143,23 +143,24 @@ const SpotifyNowPlayingCard = ({ sectionRef }) => {
         }
         whileInView={{ opacity: 1, y: isHoveredOrFocused && isDesktop ? -4 : 0, rotateZ: restRotateZ }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 20 }}
         style={{
           perspective: 900,
           rotateX: isDesktop && !prefersReduced ? rotateX : 0,
           rotateY: isDesktop && !prefersReduced ? rotateY : 0,
           transformStyle: 'preserve-3d',
           backfaceVisibility: 'hidden',
-          background: '#FFFFFF',
+          willChange: isHoveredOrFocused ? 'transform' : 'auto',
+          background: isHoveredOrFocused ? 'rgba(24, 24, 20, 0.85)' : 'rgba(14, 14, 12, 0.72)',
         }}
-        className="snp-card relative rounded-[20px] border-[1.5px] border-[#F0552D] p-3.5 flex flex-col gap-3 text-[#0B0B08] shadow-[0_20px_44px_rgba(240,85,45,0.16)]"
+        className="snp-card relative rounded-[20px] border border-white/15 hover:border-white/30 p-3.5 flex flex-col gap-3 text-[#E6E4DE] shadow-[0_24px_48px_rgba(0,0,0,0.5)] transition-[background-color,border-color] duration-300"
       >
-        {/* Top-left inner highlight */}
+        {/* Top-left inner glass highlight */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[20px]"
           style={{
-            background: 'linear-gradient(135deg, rgba(240,85,45,0.05) 0%, transparent 45%)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, transparent 48%)',
           }}
         />
 
@@ -168,10 +169,10 @@ const SpotifyNowPlayingCard = ({ sectionRef }) => {
 
         {/* Header */}
         <div className="relative z-10 flex items-center justify-between px-0.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1C1B17] font-semibold">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A8880] font-semibold">
             ON REPEAT
           </span>
-          <span className="font-mono text-[11px] font-semibold text-[#1DB954]">
+          <span className="font-mono text-[11px] font-semibold text-[#1ED760]">
             Spotify
           </span>
         </div>
