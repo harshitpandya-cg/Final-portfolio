@@ -38,18 +38,35 @@ function useElementWidth(ref) {
     const element = ref.current;
     if (!element) return;
 
+    const updateWidth = () => {
+      const next = element.getBoundingClientRect().width || element.offsetWidth;
+      if (next > 0) setWidth(next);
+    };
+
     if (typeof ResizeObserver === 'undefined') {
-      const updateWidth = () => setWidth(element.offsetWidth);
       updateWidth();
       window.addEventListener('resize', updateWidth);
       return () => window.removeEventListener('resize', updateWidth);
     }
 
     const observer = new ResizeObserver(([entry]) => {
-      setWidth(entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width);
+      const boxSize = Array.isArray(entry.borderBoxSize) ? entry.borderBoxSize[0] : entry.borderBoxSize;
+      const measured = boxSize?.inlineSize ?? entry.contentRect?.width ?? element.offsetWidth;
+      if (measured > 0) setWidth(measured);
     });
     observer.observe(element);
-    return () => observer.disconnect();
+
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updateWidth();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [ref]);
 
   return width;
@@ -113,12 +130,13 @@ function VelocityText({
       if (paused) return;
     if (reduceMotion) return;
 
+    const safeDelta = Math.max(0, delta);
     const grab = drag.current;
-    const seconds = Math.min(delta, 64) / 1000;
+    const seconds = Math.min(safeDelta, 64) / 1000;
     const targetPace = grab.active || (pauseOnHover && hoveredRef.current) ? 0 : 1;
-    pace.current += (targetPace - pace.current) * (1 - Math.exp(-delta / 150));
+    pace.current += (targetPace - pace.current) * (1 - Math.exp(-safeDelta / 150));
 
-    let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
+    let moveBy = directionFactor.current * baseVelocity * (safeDelta / 1000);
 
     if (velocityFactor.get() < 0) {
       directionFactor.current = -1;
@@ -131,7 +149,7 @@ function VelocityText({
 
     if (!grab.active && fling.current !== 0) {
       travel += fling.current * seconds;
-      fling.current *= Math.exp(-delta / 420);
+      fling.current *= Math.exp(-safeDelta / 420);
       if (Math.abs(fling.current) < 4) fling.current = 0;
     }
 
@@ -147,7 +165,7 @@ function VelocityText({
       throwSurge > scrollSurge
         ? Math.sign(thrown)
         : Math.sign(travel) || directionFactor.current * Math.sign(baseVelocity);
-    const ease = 1 - Math.exp(-delta / 110);
+    const ease = 1 - Math.exp(-safeDelta / 110);
     const nextSkew = skewX.get() + (-heading * skewWithVelocity * surge - skewX.get()) * ease;
     const nextScale = scaleY.get() + (1 + scaleWithVelocity * surge - scaleY.get()) * ease;
     skewX.set(Math.abs(nextSkew) < 0.01 && !skewWithVelocity ? 0 : nextSkew);

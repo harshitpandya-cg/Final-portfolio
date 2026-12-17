@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Trophy, Calendar, MapPin } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Trophy, Calendar, MapPin, Maximize2 } from 'lucide-react';
 import { CertificateFrame, SafeImage } from './Frames';
-import CertificateCarousel3D from './CertificateCarousel3D';
+import CircularCarousel from './certificates/CircularCarousel';
 
 import electrosphereImg from '../assets/electrosphere-2026.jpg';
 import iiitSuratImg from '../assets/iiit-surat-hackathon.png';
@@ -344,6 +344,7 @@ const Honors = () => {
   };
 
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
   const savedScrollY = useRef(0);
   const lightboxRef = useRef(null);
   const lastActiveElementRef = useRef(null);
@@ -529,15 +530,98 @@ const Honors = () => {
             <h3 className="font-mono text-xs uppercase tracking-[0.25em] text-[#E6E4DE] font-bold">
               VERIFIED DIPLOMAS &amp; ACCREDITATIONS
             </h3>
-            <span className="font-mono text-xs text-[#F0552D] font-bold">06 ISSUED DOCUMENTS</span>
+            <span className="font-mono text-xs text-[#F0552D] font-bold">
+              {String(certificatesList.length).padStart(2, '0')} ISSUED DOCUMENTS
+            </span>
           </motion.div>
 
-          <CertificateCarousel3D
-            certificates={certificatesList}
-            onOpenLightbox={setLightboxIndex}
-            isMobile={isMobile}
-            prefersReduced={prefersReduced}
-          />
+          <div className="relative left-1/2 -translate-x-1/2 w-[94vw] max-w-[1680px]">
+            <div className="relative w-full h-[300px] sm:h-[380px] md:h-[430px]">
+              <CircularCarousel
+                items={certificatesList.map((cert) => ({
+                  src: cert.image,
+                  alt: `${cert.title} — ${cert.organization}`,
+                  title: cert.title,
+                  subtitle: cert.organization,
+                }))}
+                preset="cylinder"
+                intro="rise"
+                cardWidth={isMobile ? 250 : 440}
+                aspectRatio={1.35}
+                gap={isMobile ? 25 : 72}
+                perspective={2200}
+                speed={10}
+                direction="left"
+                autoplay="drift"
+                draggable={true}
+                momentum={0.6}
+                snap={true}
+                pauseOnHover={false}
+                focusOnClick={true}
+                depthFade={0.65}
+                fadeColor="#0A0A09"
+                stretch={0.3}
+                parallax={0.2}
+                captions={false}
+                onChange={setActiveCarouselIndex}
+                onItemClick={(_, idx) => {
+                  if (idx === activeCarouselIndex) {
+                    setLightboxIndex(idx);
+                  }
+                }}
+              />
+
+              {/* Expand / Fullscreen trigger for active certificate */}
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(activeCarouselIndex)}
+                aria-label={`Expand ${certificatesList[activeCarouselIndex]?.title || 'certificate'} preview`}
+                className="absolute top-4 right-4 z-20 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#141413]/85 hover:bg-[#F0552D] text-[#E6E4DE] hover:text-[#0B0B08] border border-[#8A8880]/25 hover:border-[#F0552D] backdrop-blur-md transition-colors duration-200 cursor-pointer"
+              >
+                <Maximize2 size={15} />
+                <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.18em] font-bold">
+                  Expand
+                </span>
+              </button>
+            </div>
+
+            {/* Active Certificate Editorial Info */}
+            {certificatesList[activeCarouselIndex] && (
+              <div className="mt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-t border-[#8A8880]/15 pt-3">
+                <div>
+                  <div className="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.2em] mb-1">
+                    <span className="text-[#F0552D] font-bold">
+                      {certificatesList[activeCarouselIndex].index}
+                    </span>
+                    <span className="text-[#8A8880]">•</span>
+                    <span className="text-[#B5B2A8]">
+                      {certificatesList[activeCarouselIndex].year}
+                    </span>
+                  </div>
+                  <h4 className="text-xl sm:text-3xl font-bold text-[#E6E4DE] tracking-tight">
+                    {certificatesList[activeCarouselIndex].title}
+                  </h4>
+                  <p className="font-mono text-sm text-[#B5B2A8] mt-1">
+                    {certificatesList[activeCarouselIndex].organization}
+                  </p>
+                </div>
+
+                {/* Visual indicator dots */}
+                <div className="flex items-center gap-2" aria-label="Certificate indicators">
+                  {certificatesList.map((cert, idx) => (
+                    <span
+                      key={cert.id}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === activeCarouselIndex
+                          ? 'w-6 bg-[#F0552D]'
+                          : 'w-1.5 bg-[#8A8880]/30'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
       </div>

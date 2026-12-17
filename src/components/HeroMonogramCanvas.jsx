@@ -207,9 +207,10 @@ const HeroMonogramCanvas = forwardRef(({ isMobile, currentBeat = 1 }, ref) => {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       
-      // Initially hidden until intro finishes (or immediate if intro done)
+      // Keep hidden until initSlice4 compiles shaders & renders first frame to prevent blink
       const isIntroDone = typeof window !== 'undefined' && Boolean(window.__introDone);
-      renderer.domElement.style.opacity = '1';
+      renderer.domElement.style.opacity = '0';
+      renderer.domElement.style.willChange = 'opacity';
       renderer.domElement.style.transition = 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
       container.appendChild(renderer.domElement);
       stateRef.current.renderer = renderer;
@@ -707,6 +708,7 @@ const HeroMonogramCanvas = forwardRef(({ isMobile, currentBeat = 1 }, ref) => {
       // Pre-compile shaders in background so zero frame drop on reveal
       renderer.compile(scene, camera);
       renderer.render(scene, camera);
+      renderer.domElement.style.opacity = '1';
 
       // Observers
       io = new IntersectionObserver(

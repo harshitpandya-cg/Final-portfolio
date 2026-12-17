@@ -130,12 +130,16 @@
       -webkit-user-select: none;
       overflow: hidden;
       clip-path: circle(150% at 50% 50%);
-      will-change: clip-path;
+      -webkit-clip-path: circle(150% at 50% 50%);
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      will-change: clip-path, -webkit-clip-path;
     }
 
     #hp-intro-overlay.hp-intro-revealing {
       clip-path: circle(0% at var(--target-x, 50%) var(--target-y, 48%)) !important;
-      transition: clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      -webkit-clip-path: circle(0% at var(--target-x, 50%) var(--target-y, 48%)) !important;
+      transition: clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
       pointer-events: none !important;
     }
 
@@ -448,6 +452,8 @@
         overlay.style.setProperty('--dx', dx + 'px');
         overlay.style.setProperty('--dy', dy + 'px');
         overlay.style.setProperty('--target-scale', coords.scale);
+        // Force style/layout flush so Safari/WebKit interpolates clip-path from 150%
+        void overlay.offsetWidth;
         overlay.classList.add('hp-intro-revealing');
 
         window.dispatchEvent(new CustomEvent('hp-intro-reveal-start', {
@@ -532,7 +538,7 @@
 
         function loop(now) {
           if (isRevealing) return;
-          var dt = Math.min(now - lastTime, 64);
+          var dt = Math.max(0, Math.min(now - lastTime, 64));
           lastTime = now;
           var speed = isHolding ? 0.085 : 0.042;
           progress = Math.min(100, progress + dt * speed);

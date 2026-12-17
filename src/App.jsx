@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import CustomCursor from './components/CustomCursor';
 import ThemeSwitch from './components/ThemeSwitch';
 import Navbar from './components/Navbar';
@@ -11,7 +15,6 @@ import Skills from './components/Skills';
 import HighlightsCarousel from './components/HighlightsCarousel';
 import Honors from './components/Honors';
 import ServicesAcademics from './components/ServicesAcademics';
-import Stats from './components/Stats';
 import Footer from './components/Footer';
 import SectionGap from './components/SectionGap';
 import { smoothScrollTo } from './utils/smoothScroll';
@@ -49,6 +52,7 @@ const App = () => {
         if (window.lenis) {
           window.lenis.start();
         }
+        ScrollTrigger.refresh();
         window.dispatchEvent(new CustomEvent('scroll'));
       }
     };
@@ -81,15 +85,28 @@ const App = () => {
     });
 
     window.lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
     lenis.scrollTo(0, { immediate: true });
 
+    let animId = 0;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animId = requestAnimationFrame(raf);
     }
-    const animId = requestAnimationFrame(raf);
+    animId = requestAnimationFrame(raf);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      } else if (!animId) {
+        animId = requestAnimationFrame(raf);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       cancelAnimationFrame(animId);
       lenis.destroy();
       delete window.lenis;
@@ -215,11 +232,6 @@ const App = () => {
 
             {/* 07. Services & Academics (Ink #0B0B08) */}
             <ServicesAcademics />
-
-            <SectionGap />
-
-            {/* 08. Stats (Ink #0B0B08, Ruled Rows with Count-Up, Near the End) */}
-            <Stats />
 
             <SectionGap />
 

@@ -122,9 +122,8 @@ const Footer = () => {
           </h2>
         </div>
 
-        {/* Huge Magnetic Email Link & Brand Mark */}
+        {/* Huge Magnetic Email Link */}
         <div className="pb-14 border-b border-[#8A8880]/20 mb-16 flex flex-col items-start gap-6">
-          <Logo size={72} glow idlePulse alt="Harshit Pandya logo" />
           <div>
             <a
               href="mailto:harshitpandya073@gmail.com"
